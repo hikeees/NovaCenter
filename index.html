@@ -602,19 +602,23 @@
     </a>
   </div>
 
-    <a href="#top" class="brand-mark flex items-center gap-3" aria-label="НОВА — на главную">
+  <div class="main-wrapper">
+    <header class="relative z-30">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-10">
         
-      <span class="flex h-16 w-16 shrink-0 items-center justify-center">
-        <img src="images/logo.png" alt="Логотип НОВА" class="h-full w-full object-contain transition-transform duration-300 hover:scale-105" />
-      </span>
+        <!-- Исправленный логотип в шапке -->
+        <a href="#top" class="brand-mark flex items-center gap-3" aria-label="НОВА — на главную">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center">
+            <img src="images/logo.png" alt="Логотип НОВА" class="h-full w-full object-contain transition-transform duration-300 hover:scale-105" />
+          </span>
+          <span class="flex flex-col">
+            <span class="brand-title display text-2xl font-bold leading-none tracking-tight">НОВА</span>
+            <span class="brand-sub mt-1 text-[10.5px] font-extrabold uppercase tracking-[.22em] text-[#6C7A89]">
+              <span class="dot"></span>детский центр
+            </span>
+          </span>
+        </a>
         
-      <span class="flex flex-col">
-        <span class="brand-title display text-2xl font-bold leading-none tracking-tight">НОВА</span>
-        <span class="brand-sub mt-1 text-[10.5px] font-extrabold uppercase tracking-[.22em] text-[#6C7A89]">
-          <span class="dot"></span>детский центр
-        </span>
-      </span>
-    </a>
         <a href="#signup" class="header-cta hidden items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white md:inline-flex">
           Записаться
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -626,6 +630,7 @@
     </header>
 
     <main id="top">
+      <!-- Вся секция Hero оставлена без изменений, только текст -->
       <section class="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-7 lg:grid-cols-[1.02fr_.98fr] lg:gap-16 lg:px-10 lg:pb-28 lg:pt-12 section-relative">
         <div class="bg-glow" style="width:520px;height:520px;background:radial-gradient(circle, rgba(43,184,179,0.35) 0%, rgba(43,184,179,0) 70%);top:-120px;right:-160px;"></div>
         <div class="bg-glow" style="width:420px;height:420px;background:radial-gradient(circle, rgba(249,212,72,0.30) 0%, rgba(249,212,72,0) 70%);bottom:-120px;left:-140px;"></div>
@@ -796,12 +801,11 @@
   </div>
 
   <script>
-    // Скрипт загрузки контента из JSON (то, что вы просили)
+    // Скрипт загрузки контента из JSON
     document.addEventListener("DOMContentLoaded", function() {
       fetch('content.json')
         .then(response => response.json())
         .then(data => {
-          // Hero
           if(data.hero) {
             const setTxt = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
             setTxt('hero-title', data.hero.title);
@@ -809,7 +813,6 @@
             setTxt('hero-description', data.hero.description);
             setTxt('hero-address', data.hero.address);
           }
-          // About
           if(data.about) {
             const setTxt = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
             const setHtml = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
@@ -829,7 +832,7 @@
         .catch(error => console.log('Ошибка загрузки контента:', error));
     });
 
-    // Ваши старые скрипты (форма, меню и т.д.)
+    // Форма, маска телефона, мобильное меню и т.д.
     const phoneInput = document.getElementById('phone');
     const phoneHint = document.getElementById('phoneHint');
 
@@ -891,40 +894,24 @@
     if(form) {
       form.addEventListener('submit', function(e) {
         e.preventDefault();
-
         document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
-
         const name = document.getElementById('parentName');
         const phone = document.getElementById('phone');
         const age = document.getElementById('childAge');
         let valid = true;
-
-        if (!name.value.trim()) {
-          name.classList.add('error');
-          valid = false;
-        }
+        if (!name.value.trim()) { name.classList.add('error'); valid = false; }
         const phoneDigits = phone.value.replace(/\D/g, '');
-        if (phoneDigits.length !== 11 || (phoneDigits[0] !== '7' && phoneDigits[0] !== '8')) {
-          phone.classList.add('error');
-          valid = false;
-        }
-        if (!age.value || age.value < 1 || age.value > 18) {
-          age.classList.add('error');
-          valid = false;
-        }
-
+        if (phoneDigits.length !== 11 || (phoneDigits[0] !== '7' && phoneDigits[0] !== '8')) { phone.classList.add('error'); valid = false; }
+        if (!age.value || age.value < 1 || age.value > 18) { age.classList.add('error'); valid = false; }
         if (!valid) {
           const firstError = document.querySelector('.form-input.error');
           if (firstError) firstError.focus();
           return;
         }
-
         submitBtn.disabled = true;
         submitBtn.classList.add('loading');
         submitBtn.innerHTML = 'Переходим в ВК...';
-
         window.open('https://vk.ru/nova_kids13', '_blank', 'noopener');
-
         setTimeout(() => {
           submitBtn.disabled = false;
           submitBtn.classList.remove('loading');
@@ -934,12 +921,9 @@
     }
 
     document.querySelectorAll('.form-input').forEach(input => {
-      input.addEventListener('input', function() {
-        this.classList.remove('error');
-      });
+      input.addEventListener('input', function() { this.classList.remove('error'); });
     });
 
-    // Мобильное меню
     const menuBtn = document.getElementById('menuBtn');
     const mobileNavOverlay = document.getElementById('mobileNavOverlay');
     const mobileNavClose = document.getElementById('mobileNavClose');
@@ -951,44 +935,27 @@
         menuBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
       });
-      
       function closeMobileNav() {
         mobileNavOverlay.classList.remove('open');
         mobileNavOverlay.setAttribute('aria-hidden', 'true');
         menuBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
       }
-
       if(mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
-      
-      mobileNavOverlay.addEventListener('click', (e) => {
-        if (e.target === mobileNavOverlay) closeMobileNav();
-      });
-      
-      mobileNavOverlay.querySelectorAll('[data-close]').forEach(a => {
-        a.addEventListener('click', closeMobileNav);
-      });
+      mobileNavOverlay.addEventListener('click', (e) => { if (e.target === mobileNavOverlay) closeMobileNav(); });
+      mobileNavOverlay.querySelectorAll('[data-close]').forEach(a => { a.addEventListener('click', closeMobileNav); });
     }
 
-    // Активная секция в десктопном островке
     (function() {
       const items = document.querySelectorAll('.nav-island .nav-link-item');
-      const sections = ['top', 'about', 'programs', 'signup', 'contacts']
-        .map(id => document.getElementById(id))
-        .filter(Boolean);
-
+      const sections = ['top', 'about', 'programs', 'signup', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
       if (!sections.length || !items.length) return;
-
       function setActive(id) {
         items.forEach(a => a.classList.toggle('active', a.dataset.section === id));
       }
-
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        });
+        entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id); });
       }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-
       sections.forEach(s => observer.observe(s));
       setActive('top');
     })();
