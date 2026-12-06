@@ -35,3 +35,14 @@ collections:
               - {label: "Карточка 2: Текст", name: "card2_text", widget: "text"}
               - {label: "Карточка 3: Заголовок", name: "card3_title", widget: "string"}
               - {label: "Карточка 3: Текст", name: "card3_text", widget: "text"}
+
+   - name: "teachers"
+     label: "👩‍🏫 Педагоги"
+     folder: "teachers_data"
+     create: true
+     fields:
+       - {label: "ФИО", name: "name", widget: "string"}
+       - {label: "Должность", name: "role", widget: "string"}
+       - {label: "Предметы", name: "subjects", widget: "string"}
+       - {label: "Описание / Достижения", name: "description", widget: "text"}
+       - {label: "Фотография", name: "image", widget: "image"}
