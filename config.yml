@@ -1,32 +1,33 @@
 backend:
   name: github
-  repo: ВАШ_ЛОГИН_НА_GITHUB/ИМЯ_РЕПОЗИТОРИЯ # Замените на свои данные
+  repo: hikeees/NovaCenter # Ваш логин/название репозитория (уже правильный)
   branch: main
-  base_url: https://decap-cms-oauth.netlify.app # Временный публичный прокси для теста
-  auth_endpoint: /auth
+  base_url: https://decap-cms-oauth.netlify.app # Временный прокси для входа
 
-media_folder: "images"
+media_folder: "images" # Куда сохранять картинки
 public_folder: "/images"
 
+# Вот здесь мы настраиваем "Редактор сайта"
 collections:
-  - name: "settings"
-    label: "Настройки сайта"
+  - name: "site_settings"
+    label: "📝 Редактирование сайта" # Так клиент увидит эту кнопку в панели
     files:
       - label: "Главная страница"
         name: "home"
-        file: "content.json"
+        file: "content.json" # Ссылка на ваш JSON файл
         fields:
-          - {label: "Заголовок", name: "hero.title", widget: "string"}
-          - {label: "Подзаголовок", name: "hero.subtitle", widget: "string"}
-          - {label: "Описание", name: "hero.description", widget: "text"}
-          # ... здесь перечислите все поля из content.json
+          # Группируем поля по блокам для удобства
+          - label: "🏠 Главный экран (Hero)"
+            name: "hero"
+            widget: "object"
+            fields:
+              - {label: "Заголовок (НОВА)", name: "title", widget: "string"}
+              - {label: "Подпись (Вселенная талантов)", name: "subtitle", widget: "string"}
+              - {label: "Описание", name: "desc", widget: "text"}
           
-  - name: "products"
-    label: "Товары (Методички)"
-    folder: "products"
-    create: true
-    fields:
-      - {label: "Название", name: "title", widget: "string"}
-      - {label: "Цена", name: "price", widget: "string", required: false}
-      - {label: "Описание", name: "description", widget: "text"}
-      - {label: "Картинка", name: "image", widget: "image"}
+          - label: "🤔 Блок 'Почему мы?'"
+            name: "about"
+            widget: "object"
+            fields:
+              - {label: "Заголовок", name: "title", widget: "string"}
+              - {label: "Цитата от руки", name: "quote", widget: "string"}
