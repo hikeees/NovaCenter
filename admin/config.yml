@@ -22,6 +22,7 @@ collections:
               - {label: "Подпись (Вселенная талантов)", name: "subtitle", widget: "string"}
               - {label: "Описание", name: "description", widget: "text"}
               - {label: "Адрес", name: "address", widget: "string"}
+              
           - label: "🤔 Блок 'Почему мы?'"
             name: "about"
             widget: "object"
@@ -36,13 +37,24 @@ collections:
               - {label: "Карточка 3: Заголовок", name: "card3_title", widget: "string"}
               - {label: "Карточка 3: Текст", name: "card3_text", widget: "text"}
 
-   - name: "teachers"
-     label: "👩‍🏫 Педагоги"
-     folder: "teachers_data"
-     create: true
-     fields:
-       - {label: "ФИО", name: "name", widget: "string"}
-       - {label: "Должность", name: "role", widget: "string"}
-       - {label: "Предметы", name: "subjects", widget: "string"}
-       - {label: "Описание / Достижения", name: "description", widget: "text"}
-       - {label: "Фотография", name: "image", widget: "image"}
+  - name: "teachers"
+    label: "👩‍🏫 Педагоги"
+    folder: "teachers_data"
+    create: true
+    fields:
+      - {label: "ФИО", name: "name", widget: "string"}
+      - {label: "Должность", name: "role", widget: "string"}
+      - {label: "Предметы", name: "subjects", widget: "string"}
+      - {label: "Описание / Достижения", name: "description", widget: "text"}
+      - {label: "Фотография", name: "image", widget: "image"}
+
+  - name: "products"
+    label: "🛍️ Товары (Магазин)"
+    folder: "products_data"
+    create: true
+    fields:
+      - {label: "Название товара", name: "title", widget: "string"}
+      - {label: "Цена (например, 490 ₽ или Бесплатно)", name: "price", widget: "string"}
+      - {label: "Описание", name: "description", widget: "text"}
+      - {label: "Картинка (обложка)", name: "image", widget: "image"}
+      - {label: "Ссылка на оплату (ЮKassa или ВК)", name: "buy_link", widget: "string", required: false}
