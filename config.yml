@@ -1,0 +1,32 @@
+backend:
+  name: github
+  repo: ВАШ_ЛОГИН_НА_GITHUB/ИМЯ_РЕПОЗИТОРИЯ # Замените на свои данные
+  branch: main
+  base_url: https://decap-cms-oauth.netlify.app # Временный публичный прокси для теста
+  auth_endpoint: /auth
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - label: "Главная страница"
+        name: "home"
+        file: "content.json"
+        fields:
+          - {label: "Заголовок", name: "hero.title", widget: "string"}
+          - {label: "Подзаголовок", name: "hero.subtitle", widget: "string"}
+          - {label: "Описание", name: "hero.description", widget: "text"}
+          # ... здесь перечислите все поля из content.json
+          
+  - name: "products"
+    label: "Товары (Методички)"
+    folder: "products"
+    create: true
+    fields:
+      - {label: "Название", name: "title", widget: "string"}
+      - {label: "Цена", name: "price", widget: "string", required: false}
+      - {label: "Описание", name: "description", widget: "text"}
+      - {label: "Картинка", name: "image", widget: "image"}
