@@ -2,7 +2,7 @@ backend:
   name: github
   repo: hikeees/NovaCenter
   branch: main
-  base_url: https://decap-cms-oauth.netlify.app
+  base_url: https://oauth.vercel.app
   auth_endpoint: /auth
 
 media_folder: "images"
