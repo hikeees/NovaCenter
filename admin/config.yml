@@ -3,6 +3,7 @@ backend:
   repo: hikeees/NovaCenter
   branch: main
   base_url: https://decap-cms-oauth.netlify.app
+  auth_endpoint: /auth
 
 media_folder: "images"
 public_folder: "/images"
