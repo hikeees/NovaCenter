@@ -1,33 +1,39 @@
 backend:
   name: github
-  repo: hikeees/NovaCenter # Ваш логин/название репозитория (уже правильный)
+  repo: hikeees/NovaCenter
   branch: main
-  base_url: https://decap-cms-oauth.netlify.app # Временный прокси для входа
+  base_url: https://decap-cms-oauth.netlify.app
 
-media_folder: "images" # Куда сохранять картинки
+media_folder: "images"
 public_folder: "/images"
 
-# Вот здесь мы настраиваем "Редактор сайта"
 collections:
-  - name: "site_settings"
-    label: "📝 Редактирование сайта" # Так клиент увидит эту кнопку в панели
+  - name: "site_content"
+    label: "📝 Тексты сайта"
     files:
       - label: "Главная страница"
-        name: "home"
-        file: "content.json" # Ссылка на ваш JSON файл
+        name: "homepage"
+        file: "content.json"
         fields:
-          # Группируем поля по блокам для удобства
           - label: "🏠 Главный экран (Hero)"
             name: "hero"
             widget: "object"
             fields:
               - {label: "Заголовок (НОВА)", name: "title", widget: "string"}
               - {label: "Подпись (Вселенная талантов)", name: "subtitle", widget: "string"}
-              - {label: "Описание", name: "desc", widget: "text"}
-          
+              - {label: "Описание", name: "description", widget: "text"}
+              - {label: "Адрес", name: "address", widget: "string"}
+              
           - label: "🤔 Блок 'Почему мы?'"
             name: "about"
             widget: "object"
             fields:
+              - {label: "Надзаголовок", name: "kicker", widget: "string"}
               - {label: "Заголовок", name: "title", widget: "string"}
-              - {label: "Цитата от руки", name: "quote", widget: "string"}
+              - {label: "Цитата (от руки)", name: "quote", widget: "string"}
+              - {label: "Карточка 1: Заголовок", name: "card1_title", widget: "string"}
+              - {label: "Карточка 1: Текст", name: "card1_text", widget: "text"}
+              - {label: "Карточка 2: Заголовок", name: "card2_title", widget: "string"}
+              - {label: "Карточка 2: Текст", name: "card2_text", widget: "text"}
+              - {label: "Карточка 3: Заголовок", name: "card3_title", widget: "string"}
+              - {label: "Карточка 3: Текст", name: "card3_text", widget: "text"}
