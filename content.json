@@ -16,6 +16,14 @@
     "card3_title": "Уверенность в себе",
     "card3_text": "Помогаем осваивать новые знания без лишнего напряжения."
   },
-  "products": [],
+  "products": [
+    {
+      "title": "тест",
+      "price": "200",
+      "description": "тест",
+      "image": "/images/calligraphy.png",
+      "buy_link": "https://vk.ru/nova_kids13"
+    }
+  ],
   "faq": []
 }
