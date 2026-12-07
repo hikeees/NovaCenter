@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Магазин методичек | НОВА</title>
+  <title>Магазин учебных пособий | НОВА</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -60,8 +60,7 @@
       <nav class="hidden md:flex gap-7 items-center text-sm font-bold text-[#526271]">
         <a href="index.html" class="hover:text-[#2BB8B3] transition">Главная</a>
         <a href="services.html" class="hover:text-[#2BB8B3] transition">Услуги</a>
-        <a href="teachers.html" class="hover:text-[#2BB8B3] transition">Педагоги</a>
-        <a href="shop.html" class="text-[#2BB8B3]">Магазин</a>
+        <a href="shop.html" class="text-[#2BB8B3]">Учебные пособия</a>
       </nav>
       <a href="index.html#signup" class="header-cta hidden md:inline-flex text-white px-6 py-2.5 rounded-full font-extrabold text-sm">Записаться</a>
       <a href="index.html" class="md:hidden text-sm font-extrabold text-[#2BB8B3]">← На главную</a>
@@ -71,13 +70,13 @@
   <main class="max-w-7xl w-full mx-auto px-5 py-16 flex-grow">
     <div class="text-center mb-16">
       <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#2BB8B3] mb-3">Полезные материалы</p>
-      <h1 class="display text-5xl md:text-6xl font-bold uppercase mb-3">Магазин <span class="text-[#2BB8B3]">методичек</span></h1>
+      <h1 class="display text-5xl md:text-6xl font-bold uppercase mb-3">Магазин <span class="text-[#2BB8B3]">учебных пособий</span></h1>
       <p class="script text-3xl text-[#6C7A89] mb-4">Проверенные практики для занятий дома</p>
-      <p class="text-[#6C7A89] max-w-2xl mx-auto text-base md:text-lg">Авторские пособия и рабочие тетради от педагогов центра «НОВА». Часть материалов доступна бесплатно.</p>
+      <p class="text-[#6C7A89] max-w-2xl mx-auto text-base md:text-lg">Авторские рабочие тетради и учебные пособия от педагогов центра «НОВА». Оформление и получение материалов через наше сообщество ВКонтакте.</p>
     </div>
     
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <p class="col-span-full text-center text-gray-400 py-10">Загрузка товаров...</p>
+      <p class="col-span-full text-center text-gray-400 py-10">Загрузка учебных пособий...</p>
     </div>
   </main>
 
@@ -123,6 +122,7 @@
               const badgeClass = isFree
                 ? 'bg-[#fff8d9] text-[#b89000]'
                 : 'bg-[#e6f8f6] text-[#2BB8B3]';
+              const vkUrl = product.buy_link && product.buy_link !== '#' ? product.buy_link : 'https://vk.ru/nova_kids13';
 
               const card = document.createElement('article');
               card.className = 'product-card bg-white/85 backdrop-blur-sm rounded-[26px] p-5 border border-white shadow-sm flex flex-col';
@@ -133,14 +133,14 @@
                 <span class="inline-block w-fit rounded-full ${badgeClass} px-3 py-1 text-xs font-extrabold mb-2">${escapeHtml(product.price || '')}</span>
                 <h3 class="font-extrabold text-lg mb-1.5 text-[#2C3E50]">${escapeHtml(product.title)}</h3>
                 <p class="text-xs leading-relaxed text-[#6C7A89] flex-grow mb-5">${escapeHtml(product.description || '')}</p>
-                <a href="${escapeHtml(product.buy_link || '#')}" target="_blank" rel="noreferrer" class="block text-center w-full py-3 bg-[#2BB8B3] hover:bg-[#219f9b] text-white font-extrabold text-sm rounded-xl transition">
-                  ${isFree ? 'Скачать бесплатно ↓' : 'Купить →'}
+                <a href="${escapeHtml(vkUrl)}" target="_blank" rel="noreferrer" class="block text-center w-full py-3 bg-[#2BB8B3] hover:bg-[#219f9b] text-white font-extrabold text-sm rounded-xl transition">
+                  ${isFree ? 'Получить в ВК →' : 'Заказать в ВК →'}
                 </a>
               `;
               grid.appendChild(card);
             });
           } else {
-            grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">Методические материалы скоро появятся в каталоге.</p>';
+            grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">Учебные пособия скоро появятся в каталоге.</p>';
           }
         })
         .catch(() => {
