@@ -11,91 +11,141 @@
       font-family: Manrope, sans-serif;
       color: #2c3e50;
       background:
-        radial-gradient(900px 600px at 12% 8%, rgba(43,184,179,0.10) 0%, rgba(43,184,179,0) 60%),
-        radial-gradient(800px 600px at 88% 22%, rgba(249,212,72,0.10) 0%, rgba(249,212,72,0) 60%),
+        radial-gradient(900px 600px at 12% 8%, rgba(43,184,179,0.11) 0%, rgba(43,184,179,0) 60%),
+        radial-gradient(800px 600px at 88% 22%, rgba(249,212,72,0.11) 0%, rgba(249,212,72,0) 60%),
         radial-gradient(1000px 700px at 20% 85%, rgba(43,184,179,0.08) 0%, rgba(43,184,179,0) 65%),
         linear-gradient(180deg, #F9FBFD 0%, #EEF7F9 50%, #F9FBFD 100%);
       background-attachment: fixed;
     }
     .display { font-family: Oswald, sans-serif; letter-spacing: -0.045em; }
     .script { font-family: Caveat, cursive; }
-    .teacher-img { width: 100%; height: 350px; object-fit: cover; object-position: top; border-radius: 20px; background: #eaf8f6; }
-    .teacher-card { transition: transform .3s, box-shadow .3s; }
-    .teacher-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(44,62,80,0.08); }
+    .brand-title {
+      background: linear-gradient(90deg, #2C3E50 0%, #2C3E50 62%, #2BB8B3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .teacher-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 20px;
+      background: #eaf8f6;
+      transition: transform .4s ease;
+    }
+    .teacher-card {
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .teacher-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(44,62,80,0.09);
+      border-color: rgba(43,184,179,0.35);
+    }
+    .teacher-card:hover .teacher-img { transform: scale(1.03); }
+    .header-cta {
+      background: linear-gradient(135deg, #2BB8B3 0%, #219f9b 100%);
+      box-shadow: 0 8px 22px rgba(43,184,179,0.28);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .header-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(43,184,179,0.40);
+    }
   </style>
 </head>
-<body class="pb-20">
-  
-  <!-- Шапка в стиле главной -->
-  <header class="relative z-30 border-b border-gray-200/50 bg-white/50 backdrop-blur-md sticky top-0">
+<body class="flex flex-col min-h-screen">
+  <header class="relative z-30 border-b border-gray-200/50 bg-white/70 backdrop-blur-md sticky top-0">
     <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
       <a href="index.html" class="flex items-center gap-3">
-        <img src="images/logo.png" alt="Логотип НОВА" class="h-12 w-12 object-contain" />
-        <span class="display text-2xl font-bold">НОВА</span>
+        <img src="logo.png" alt="Логотип НОВА" class="h-12 w-12 object-contain" />
+        <span class="flex flex-col">
+          <span class="brand-title display text-2xl font-bold leading-none">НОВА</span>
+          <span class="mt-1 inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#6C7A89]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F9D448]"></span>детский центр
+          </span>
+        </span>
       </a>
-      <nav class="hidden md:flex gap-6 items-center text-sm font-bold text-[#526271]">
+      <nav class="hidden md:flex gap-7 items-center text-sm font-bold text-[#526271]">
         <a href="index.html" class="hover:text-[#2BB8B3] transition">Главная</a>
         <a href="services.html" class="hover:text-[#2BB8B3] transition">Услуги</a>
         <a href="teachers.html" class="text-[#2BB8B3]">Педагоги</a>
         <a href="shop.html" class="hover:text-[#2BB8B3] transition">Магазин</a>
       </nav>
-      <a href="index.html#signup" class="hidden md:inline-flex bg-[#2BB8B3] text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-[#219f9b] transition">Записаться</a>
-      <a href="index.html" class="md:hidden text-sm font-bold text-[#2BB8B3]">← Назад</a>
+      <a href="index.html#signup" class="header-cta hidden md:inline-flex text-white px-6 py-2.5 rounded-full font-extrabold text-sm">Записаться</a>
+      <a href="index.html" class="md:hidden text-sm font-extrabold text-[#2BB8B3]">← На главную</a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-5 py-16">
-    <div class="text-center mb-16">
+  <main class="max-w-7xl w-full mx-auto px-5 py-16 flex-grow">
+    <div class="text-center mb-16 relative">
       <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#2BB8B3] mb-3">Наша команда</p>
-      <h1 class="display text-5xl md:text-6xl font-bold mb-6">Наши <span class="text-[#2BB8B3]">педагоги</span></h1>
-      <p class="text-[#6C7A89] max-w-2xl mx-auto text-lg leading-relaxed">За успехами каждого ребёнка стоит педагог, который не просто передаёт знания, а помогает раскрывать способности, поддерживает и вдохновляет.</p>
+      <h1 class="display text-5xl md:text-6xl font-bold uppercase mb-3">Наши <span class="text-[#2BB8B3]">педагоги</span></h1>
+      <p class="script text-3xl text-[#6C7A89] mb-5">Вдохновляем, поддерживаем и верим в каждого</p>
+      <p class="text-[#6C7A89] max-w-2xl mx-auto text-base md:text-lg leading-relaxed">За успехами каждого ребёнка стоит педагог, который не просто передаёт знания, а помогает раскрывать способности, поддерживает и вдохновляет.</p>
     </div>
     
-    <div id="teachers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div id="teachers-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <p class="col-span-full text-center text-gray-400 py-10">Загрузка...</p>
     </div>
   </main>
 
-  <!-- Подвал -->
   <footer class="bg-[#2c3e50] py-12 text-white mt-20">
     <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10">
       <div>
-        <a href="index.html" class="display text-3xl font-bold text-[#2BB8B3]">НОВА</a>
-        <p class="script mt-1 text-xl text-white/75">Вселенная талантов</p>
+        <a href="index.html" class="display text-4xl font-bold text-[#2BB8B3]">НОВА</a>
+        <p class="script mt-1 text-2xl text-white/75">Вселенная талантов</p>
+        <p class="mt-4 max-w-xs text-sm leading-6 text-white/60">Детский центр развития в Саранске. Помогаем детям учиться с интересом и удовольствием.</p>
       </div>
       <div>
-        <h3 class="text-sm font-extrabold mb-3">Контакты</h3>
-        <a href="tel:+79272750093" class="text-lg font-bold text-[#9be2dc] block mb-2">+7 (927) 275-00-93</a>
-        <a href="https://vk.ru/nova_kids13" class="text-sm text-white/75 hover:text-white">ВКонтакте</a>
+        <h3 class="text-sm font-extrabold">Контакты</h3>
+        <a href="tel:+79272750093" class="mt-4 block text-lg font-bold text-[#9be2dc] hover:text-white transition">+7 (927) 275-00-93</a>
+        <a href="https://vk.ru/nova_kids13" target="_blank" rel="noreferrer" class="mt-2 inline-block text-sm text-white/75 hover:text-white transition">ВКонтакте · @nova_kids13</a>
       </div>
       <div>
-        <h3 class="text-sm font-extrabold mb-3">Адрес</h3>
-        <p class="text-sm text-white/75">г. Саранск, ул. Кочкуровская, 9</p>
+        <h3 class="text-sm font-extrabold">Мы находимся</h3>
+        <p class="mt-4 text-sm leading-6 text-white/75">Республика Мордовия,<br>г. Саранск, ул. Кочкуровская, 9</p>
+        <a href="https://yandex.ru/maps/?text=Саранск%20Кочкуровская%209" target="_blank" rel="noreferrer" class="mt-3 inline-block text-sm font-bold text-[#9be2dc] hover:text-white transition">Построить маршрут →</a>
       </div>
     </div>
+    <div class="mx-auto mt-10 max-w-7xl border-t border-white/10 px-5 pt-6 text-xs text-white/40">© НОВА, 2026 · Детский центр развития</div>
   </footer>
 
   <script>
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
       fetch('content.json')
         .then(res => res.json())
         .then(data => {
           const grid = document.getElementById('teachers-grid');
-          grid.innerHTML = ''; 
+          grid.innerHTML = '';
           if (data.teachers && data.teachers.length > 0) {
             data.teachers.forEach(teacher => {
-              const card = document.createElement('div');
-              card.className = 'teacher-card bg-white/80 backdrop-blur-sm rounded-[26px] p-6 shadow-sm border border-white/60 flex flex-col sm:flex-row gap-6 items-start';
+              const card = document.createElement('article');
+              card.className = 'teacher-card bg-white/85 backdrop-blur-sm rounded-[28px] p-6 shadow-sm border border-white flex flex-col sm:flex-row gap-6 items-start';
+              const subjectsList = String(teacher.subjects || '')
+                .split(',')
+                .map(s => s.trim())
+                .filter(Boolean)
+                .map(s => `<span class="inline-block rounded-full bg-[#e6f8f6] px-3 py-1 text-xs font-bold text-[#219f9b]">${escapeHtml(s)}</span>`)
+                .join('');
+
               card.innerHTML = `
-                <div class="w-full sm:w-2/5 shrink-0">
-                  <img src="${teacher.image || 'images/placeholder.jpg'}" alt="${teacher.name}" class="teacher-img" />
+                <div class="w-full sm:w-2/5 shrink-0 overflow-hidden rounded-[20px]">
+                  <img src="${escapeHtml(teacher.image || 'images/placeholder.jpg')}" alt="${escapeHtml(teacher.name)}" class="teacher-img" />
                 </div>
                 <div class="flex flex-col flex-grow">
-                  <h2 class="display text-2xl font-bold mb-1">${teacher.name}</h2>
-                  <div class="text-sm font-extrabold text-[#2BB8B3] mb-3">${teacher.role}</div>
-                  <div class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Предметы:</div>
-                  <div class="text-sm font-semibold mb-4">${teacher.subjects}</div>
-                  <p class="text-sm text-[#6C7A89] leading-relaxed whitespace-pre-line">${teacher.description}</p>
+                  <h2 class="display text-2xl md:text-3xl font-bold mb-1 text-[#2C3E50]">${escapeHtml(teacher.name)}</h2>
+                  <div class="text-sm font-extrabold text-[#2BB8B3] mb-4">${escapeHtml(teacher.role)}</div>
+                  ${subjectsList ? `<div class="flex flex-wrap gap-1.5 mb-4">${subjectsList}</div>` : ''}
+                  <p class="text-sm text-[#6C7A89] leading-relaxed whitespace-pre-line">${escapeHtml(teacher.description)}</p>
                 </div>
               `;
               grid.appendChild(card);
@@ -104,7 +154,9 @@
             grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">Информация о педагогах скоро появится.</p>';
           }
         })
-        .catch(err => console.error('Ошибка:', err));
+        .catch(() => {
+          document.getElementById('teachers-grid').innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">Не удалось загрузить список педагогов.</p>';
+        });
     });
   </script>
 </body>
