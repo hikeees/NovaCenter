@@ -25,5 +25,10 @@
       "buy_link": "https://vk.ru/nova_kids13"
     }
   ],
-  "faq": []
+  "faq": [
+    {
+      "question": "ТЕст",
+      "answer": "Тест"
+    }
+  ]
 }
