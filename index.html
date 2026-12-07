@@ -12,44 +12,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            nova: {
-              teal: '#2BB8B3',
-              ink: '#2C3E50',
-              muted: '#6C7A89',
-              paper: '#F9FBFD',
-              yellow: '#F9D448'
-            }
-          }
-        }
-      }
+      theme: { extend: { colors: { nova: { teal:'#2BB8B3', ink:'#2C3E50', muted:'#6C7A89', paper:'#F9FBFD', yellow:'#F9D448' } } } }
     }
   </script>
   <style>
-    :root {
-      --teal: #2bb8b3;
-      --ink: #2c3e50;
-      --muted: #6c7a89;
-      --paper: #f9fbfd;
-      --yellow: #f9d448;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Manrope, sans-serif;
-      color: var(--ink);
-      overflow-x: hidden;
+    :root{--teal:#2bb8b3;--ink:#2c3e50;--muted:#6c7a89;--paper:#f9fbfd;--yellow:#f9d448}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Manrope, sans-serif;
+      color:var(--ink);
+      overflow-x:hidden;
       background:
-        radial-gradient(900px 600px at 12% 8%, rgba(43,184,179,0.11) 0%, rgba(43,184,179,0) 60%),
-        radial-gradient(800px 600px at 88% 22%, rgba(249,212,72,0.11) 0%, rgba(249,212,72,0) 60%),
-        radial-gradient(1000px 700px at 20% 85%, rgba(43,184,179,0.08) 0%, rgba(43,184,179,0) 65%),
-        radial-gradient(900px 600px at 90% 90%, rgba(249,212,72,0.08) 0%, rgba(249,212,72,0) 65%),
+        radial-gradient(900px 600px at 12% 8%, rgba(43,184,179,0.12) 0%, rgba(43,184,179,0) 60%),
+        radial-gradient(800px 600px at 88% 22%, rgba(249,212,72,0.12) 0%, rgba(249,212,72,0) 60%),
+        radial-gradient(1000px 700px at 20% 85%, rgba(43,184,179,0.09) 0%, rgba(43,184,179,0) 65%),
+        radial-gradient(900px 600px at 90% 90%, rgba(249,212,72,0.09) 0%, rgba(249,212,72,0) 65%),
         linear-gradient(180deg, #F9FBFD 0%, #EEF7F9 50%, #F9FBFD 100%);
       background-attachment: fixed;
     }
-    .display { font-family: Oswald, sans-serif; letter-spacing: -.045em; }
+    .display{font-family:Oswald, sans-serif;letter-spacing:-.045em}
     .script {
       font-family: Caveat, cursive;
       display: inline-block;
@@ -68,20 +50,28 @@
     }
     .script-hero:hover { transform: rotate(-4deg) !important; }
     .text-center > .script, .text-center .script { transform-origin: center center; }
-
-    .photo-blob {
-      border-radius: 48% 52% 43% 57% / 43% 40% 60% 57%;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(43, 184, 179, 0.18);
+    .nav-link{position:relative;transition:color .2s}
+    .nav-link:after{content:"";position:absolute;left:0;bottom:-7px;width:0;height:2px;background:var(--teal);transition:width .2s}
+    .nav-link:hover{color:var(--teal)}.nav-link:hover:after{width:100%}
+    .blob{clip-path:path("M 160 8 C 245 -4 316 52 326 139 C 340 226 291 313 207 331 C 121 349 25 307 12 221 C -2 137 49 25 160 8 Z")}
+    .photo-blob{
+      border-radius:48% 52% 43% 57% / 43% 40% 60% 57%;
+      overflow:hidden;
+      box-shadow: 0 24px 60px rgba(43, 184, 179, 0.18), inset 0 0 0 1px rgba(255,255,255,0.65);
     }
-    .soft-shadow { box-shadow: 0 16px 42px rgba(43,184,179,.16); }
-    .section-kicker { letter-spacing: .16em; }
-    .program-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-    .program-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 44px rgba(44,62,80,.09);
-      border-color: rgba(43,184,179,0.35);
+    .soft-shadow{box-shadow:0 16px 42px rgba(43,184,179,.16)}
+    .section-kicker{letter-spacing:.16em}
+    .program-card{
+      transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s cubic-bezier(.22,1,.36,1), border-color .28s ease;
     }
+    .program-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 22px 44px rgba(44,62,80,.09);
+      border-color:rgba(43,184,179,0.35);
+    }
+    .why-photo{height:190px;object-fit:cover}
+    .sparkle{color:var(--yellow)}
+    .menu-open{display:flex!important}
 
     .mobile-nav {
       display: none;
@@ -89,14 +79,14 @@
       inset: 0;
       z-index: 60;
       background: rgba(44,62,80,0.45);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       padding: 16px;
     }
     .mobile-nav.open { display: block; }
     .mobile-nav-panel {
       background: #ffffff;
-      border-radius: 26px;
+      border-radius: 24px;
       padding: 22px 20px;
       box-shadow: 0 24px 64px rgba(44,62,80,0.28);
       display: flex;
@@ -137,14 +127,11 @@
     .mobile-nav-panel .nav-cta-mobile:hover { background: #219f9b; color: #fff; }
     .mobile-nav-close {
       align-self: flex-end;
-      width: 40px;
-      height: 40px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: #f1f5f7;
       color: #2C3E50;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       margin-bottom: 8px;
     }
 
@@ -154,11 +141,11 @@
       top: 24px;
       bottom: 24px;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border-radius: 32px;
       box-shadow:
-        0 10px 36px rgba(43, 184, 179, 0.20),
+        0 10px 36px rgba(43, 184, 179, 0.22),
         0 2px 10px rgba(44, 62, 80, 0.06);
       padding: 14px 8px;
       display: flex;
@@ -173,7 +160,7 @@
     }
     .nav-island:hover {
       box-shadow:
-        0 14px 48px rgba(43, 184, 179, 0.28),
+        0 14px 48px rgba(43, 184, 179, 0.30),
         0 2px 12px rgba(44, 62, 80, 0.08);
     }
     .nav-island a {
@@ -282,6 +269,14 @@
       transition: transform .25s cubic-bezier(.4,0,.2,1);
     }
     .brand-mark:hover { transform: translateY(-1px); }
+    .brand-badge {
+      box-shadow: 0 6px 18px rgba(43,184,179,0.32), inset 0 -2px 0 rgba(0,0,0,0.06);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .brand-mark:hover .brand-badge {
+      transform: rotate(-6deg) scale(1.05);
+      box-shadow: 0 10px 24px rgba(43,184,179,0.42);
+    }
     .brand-title {
       background: linear-gradient(90deg, #2C3E50 0%, #2C3E50 62%, #2BB8B3 100%);
       -webkit-background-clip: text;
@@ -295,8 +290,7 @@
       gap: 6px;
     }
     .brand-sub .dot {
-      width: 5px;
-      height: 5px;
+      width: 5px; height: 5px;
       border-radius: 50%;
       background: #F9D448;
       box-shadow: 0 0 0 2px rgba(249,212,72,0.25);
@@ -381,13 +375,14 @@
       .mobile-pill { display: none; }
       .mobile-nav { display: none !important; }
       .main-wrapper { padding-left: 100px; }
-      .hero-photo { min-height: 480px; }
-      .display-title { font-size: clamp(5.5rem, 14vw, 9rem); }
+      .hero-photo{min-height:480px}
+      .display-title{font-size:clamp(5.5rem,14vw,9rem)}
       .mobile-menu-btn { display: none !important; }
     }
-    @media (max-width: 767px) {
-      .hero-photo { min-height: 320px; }
-      .display-title { font-size: clamp(4.5rem, 22vw, 7rem); }
+    @media (max-width: 767px){
+      .desktop-nav{display:none}
+      .hero-photo{min-height:320px}
+      .display-title{font-size:clamp(4.5rem,22vw,7rem)}
       .script-hero { font-size: 2rem !important; right: 0 !important; bottom: -2.2rem !important; }
       .mobile-menu-btn { display: flex !important; }
     }
@@ -400,21 +395,22 @@
       border-radius: 50%;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.5;
+      opacity: 0.55;
     }
 
     .prog-photo-wrap {
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
       margin-bottom: 16px;
       height: 128px;
       background: #eaf8f6;
+      box-shadow: inset 0 0 0 1px rgba(43,184,179,0.12);
     }
     .prog-photo-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .4s ease;
+      transition: transform .4s cubic-bezier(.22,1,.36,1);
     }
     .program-card:hover .prog-photo-wrap img {
       transform: scale(1.06);
@@ -423,7 +419,7 @@
     .form-input {
       width: 100%;
       border-radius: 14px;
-      border: 1.5px solid #e5eeee;
+      border: 1.5px solid #e2eded;
       background: #fbfdfd;
       padding: 15px 16px;
       font-size: 16px;
@@ -434,7 +430,7 @@
     .form-input:focus {
       background: #ffffff;
       border-color: #2BB8B3;
-      box-shadow: 0 0 0 4px rgba(43,184,179,0.12);
+      box-shadow: 0 0 0 4px rgba(43,184,179,0.14);
     }
     .form-input.error {
       border-color: #e74c3c;
@@ -448,11 +444,12 @@
       font-size: 15px;
       font-weight: 800;
       color: #fff;
-      transition: transform .15s, box-shadow .2s;
+      transition: background .2s, transform .15s, box-shadow .2s;
       position: relative;
       box-shadow: 0 10px 26px rgba(43,184,179,0.28);
     }
     .btn-submit:hover:not(:disabled) {
+      background: linear-gradient(135deg, #31c4be 0%, #219f9b 100%);
       transform: translateY(-2px);
       box-shadow: 0 14px 32px rgba(43,184,179,0.38);
     }
@@ -474,6 +471,22 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .success-enter {
+      animation: fadeSlideUp .5s cubic-bezier(.22,1,.36,1) forwards;
+    }
+    .success-icon {
+      animation: popIn .5s .15s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
     .phone-hint {
       font-size: 11px;
       color: #98a4ad;
@@ -482,22 +495,19 @@
     }
     .phone-hint.error-hint { color: #e74c3c; }
 
-    .float-deco { animation: floatDeco 5s ease-in-out infinite; }
-    .float-deco-slow { animation: floatDeco 7s ease-in-out infinite; }
-    .float-one { animation: floatCard 6s ease-in-out infinite; }
-    .float-two { animation: floatCard 6.5s ease-in-out 1s infinite; }
-
+    .float-deco {
+      animation: floatDeco 5s ease-in-out infinite;
+    }
+    .float-deco-slow {
+      animation: floatDeco 7s ease-in-out infinite;
+    }
     @keyframes floatDeco {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-8px) rotate(6deg); }
     }
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
 
     .why-photo-organic {
-      height: 170px;
+      height: 168px;
       overflow: hidden;
       border-radius: 18px 28px 18px 28px;
       position: relative;
@@ -507,10 +517,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform .4s ease;
+      transition: transform .4s cubic-bezier(.22,1,.36,1);
     }
     .why-card:hover .why-photo-organic img {
       transform: scale(1.06);
+    }
+
+    .section-divider-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(43,184,179,0.22) 50%, transparent 100%);
     }
 
     section[id] { scroll-margin-top: 24px; }
@@ -539,17 +554,13 @@
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2,0)"/><path d="M9 21s7-4.5 7-10a5 5 0 0 0-9-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Почему мы
       </a>
-      <a href="services.html" data-close>
+      <a href="#programs" data-close>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
-        Услуги и цены
+        Направления
       </a>
       <a href="teachers.html" data-close>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 15C8.686 15 6 12.314 6 9C6 5.686 8.686 3 12 3C15.314 3 18 5.686 18 9C18 12.314 15.314 15 12 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21V20C4 16.686 6.686 14 10 14H14C17.314 14 20 16.686 20 20V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Педагоги
-      </a>
-      <a href="shop.html" data-close>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        Магазин методичек
       </a>
       <a href="#contacts" data-close>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -579,9 +590,9 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 15C8.686 15 6 12.314 6 9C6 5.686 8.686 3 12 3C15.314 3 18 5.686 18 9C18 12.314 15.314 15 12 15Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 21V20C4 16.686 6.686 14 10 14H14C17.314 14 20 16.686 20 20V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span class="nav-tooltip">Педагоги</span>
     </a>
-    <a href="shop.html" class="nav-link-item" aria-label="Магазин">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span class="nav-tooltip">Магазин</span>
+    <a href="#signup" class="nav-link-item" data-section="signup" aria-label="Записаться">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7 2.3-5.7 2.2L12 19l-2.3-5.5L4 11.3 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+      <span class="nav-tooltip">Записаться</span>
     </a>
     <a href="#contacts" class="nav-link-item" data-section="contacts" aria-label="Контакты">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -598,7 +609,10 @@
     <a href="#top" aria-label="Главная">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
     </a>
-    <a href="services.html" aria-label="Услуги">
+    <a href="#about" aria-label="Почему мы">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.5-7-10a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-7 10-7 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate(-2,0)"/><path d="M9 21s7-4.5 7-10a5 5 0 0 0-9-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#programs" aria-label="Направления">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.7"/></svg>
     </a>
     <a href="teachers.html" aria-label="Педагоги">
@@ -607,13 +621,13 @@
     <a href="#signup" class="pill-cta" aria-label="Записаться">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
-    <a href="shop.html" aria-label="Магазин">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l-1 13H7L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <a href="#contacts" aria-label="Контакты">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg>
     </a>
   </div>
 
   <div class="main-wrapper">
-    <header class="relative z-30">
+    <header class="relative z-30 border-b border-white/60 bg-white/40 backdrop-blur-sm">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-10">
         <a href="#top" class="brand-mark flex items-center gap-3" aria-label="НОВА — на главную">
           <span class="flex h-14 w-14 shrink-0 items-center justify-center">
@@ -627,20 +641,15 @@
           </span>
         </a>
         
-        <nav class="hidden md:flex items-center gap-7 text-sm font-bold text-[#526271]">
-          <a href="services.html" class="hover:text-[#2BB8B3] transition">Услуги</a>
-          <a href="teachers.html" class="hover:text-[#2BB8B3] transition">Педагоги</a>
-          <a href="shop.html" class="hover:text-[#2BB8B3] transition">Магазин</a>
-        </nav>
-
         <div class="flex items-center gap-4">
+          <a href="services.html" class="hidden md:inline-flex rounded-full px-3.5 py-2 text-sm font-bold text-[#2C3E50] hover:bg-white/80 hover:text-[#2BB8B3] transition">Услуги</a>
           <a href="#signup" class="header-cta hidden items-center gap-2 rounded-full px-6 py-3 text-sm font-extrabold text-white md:inline-flex">
             Записаться
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
 
-        <button id="menuBtn" class="mobile-menu-btn hidden h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white" aria-label="Открыть меню" aria-expanded="false">
+        <button id="menuBtn" class="mobile-menu-btn hidden h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white shadow-sm" aria-label="Открыть меню" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#2C3E50" stroke-width="1.8" stroke-linecap="round"/></svg>
         </button>
       </div>
@@ -653,14 +662,14 @@
         <div class="section-inner relative mx-auto w-full max-w-[570px]">
           <div class="hero-photo photo-blob relative min-h-[480px] bg-[#dff4f1] sm:min-h-[560px]">
             <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=88" alt="Ребёнок исследует окружающий мир" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#164f50]/20 via-transparent to-white/10"></div>
-            <div class="absolute bottom-8 left-8 rounded-full border border-white/60 bg-white/85 px-4 py-2 text-xs font-extrabold tracking-wide text-[#2C3E50] backdrop-blur">МЕСТО ДЛЯ БОЛЬШИХ ОТКРЫТИЙ</div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#164f50]/25 via-transparent to-white/10"></div>
+            <div class="absolute bottom-8 left-8 rounded-full border border-white/75 bg-white/85 px-4 py-2 text-xs font-extrabold tracking-wide text-[#2C3E50] shadow-sm backdrop-blur">МЕСТО ДЛЯ БОЛЬШИХ ОТКРЫТИЙ</div>
           </div>
-          <div class="float-one soft-shadow absolute -left-7 top-[17%] flex max-w-[235px] items-center gap-3 rounded-2xl bg-white/95 backdrop-blur px-4 py-4 border border-white">
+          <div class="float-one soft-shadow absolute -left-7 top-[17%] flex max-w-[235px] items-center gap-3 rounded-2xl border border-white bg-white/95 backdrop-blur px-4 py-4">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e6f8f6] text-[#2BB8B3]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7 2.3-5.7 2.2L12 19l-2.3-5.5L4 11.3 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
             <span class="text-sm font-extrabold leading-snug">Мини-группы<br><span class="text-[#2BB8B3]">до 5–6 детей</span></span>
           </div>
-          <div class="float-two soft-shadow absolute -right-4 bottom-[13%] flex max-w-[245px] items-center gap-3 rounded-2xl bg-white/95 backdrop-blur px-4 py-4 border border-white">
+          <div class="float-two soft-shadow absolute -right-4 bottom-[13%] flex max-w-[245px] items-center gap-3 rounded-2xl border border-white bg-white/95 backdrop-blur px-4 py-4">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#fff8d9] text-[#c49b00]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8m0-12.8L5.6 18.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
             <span class="text-sm font-extrabold leading-snug">Первое занятие<br><span class="text-[#d1a800]">БЕСПЛАТНО</span></span>
           </div>
@@ -670,7 +679,9 @@
         </div>
 
         <div class="relative py-4 lg:pl-3 section-inner">
-          <p class="section-kicker mb-5 text-[11px] font-extrabold uppercase text-[#6C7A89]">Детский центр развития · Саранск</p>
+          <span class="section-kicker mb-5 inline-flex items-center gap-2 rounded-full border border-[#2BB8B3]/20 bg-white/75 px-3.5 py-1.5 text-[11px] font-extrabold uppercase text-[#2BB8B3] backdrop-blur-sm">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#F9D448]"></span>Детский центр развития · Саранск
+          </span>
           <div class="relative inline-block">
             <h1 class="display display-title text-[9rem] font-bold leading-[.82] text-[#2BB8B3] sm:text-[11rem]" id="hero-title">НОВА</h1>
             <span class="script script-hero absolute -bottom-8 right-0 whitespace-nowrap text-4xl font-semibold text-[#2C3E50] sm:-right-8 sm:text-5xl" id="hero-subtitle">Вселенная талантов</span>
@@ -678,17 +689,19 @@
           <div class="mt-16 max-w-lg">
             <p class="text-xl font-extrabold leading-snug text-[#2C3E50] sm:text-2xl">Развиваем способности.<br><span class="text-[#2BB8B3]">Учимся с удовольствием.</span></p>
             <p class="mt-5 max-w-md text-[15px] leading-7 text-[#6C7A89]" id="hero-description">Помогаем детям учиться с интересом, раскрывать свои способности и уверенно осваивать новые знания. Создаём комфортную атмосферу, в которой обучение становится увлекательным процессом.</p>
-            <div class="mt-6 flex items-center gap-3 text-sm font-bold text-[#526271]">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-[#e7f7f5] text-[#2BB8B3]"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div class="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 px-4 py-2.5 text-sm font-bold text-[#526271] shadow-sm backdrop-blur-sm">
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-[#e7f7f5] text-[#2BB8B3]"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
               <span id="hero-address">Саранск, Кочкуровская, 9</span>
             </div>
             <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="#signup" class="inline-flex items-center gap-3 rounded-full bg-[#2BB8B3] px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-teal-100 transition hover:-translate-y-1 hover:bg-[#219f9b]">Записаться на пробное <span aria-hidden="true">→</span></a>
-              <a href="services.html" class="rounded-full border border-[#2BB8B3]/25 bg-white/70 px-6 py-4 text-sm font-extrabold text-[#2C3E50] transition hover:border-[#2BB8B3] hover:text-[#2BB8B3]">Услуги и цены</a>
+              <a href="#signup" class="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#2BB8B3] to-[#219f9b] px-7 py-4 text-sm font-extrabold text-white shadow-xl shadow-teal-500/20 transition hover:-translate-y-1 hover:shadow-teal-500/30">Записаться на пробное <span aria-hidden="true">→</span></a>
+              <a href="services.html" class="rounded-full border border-[#2C3E50]/10 bg-white/75 px-5 py-3.5 text-sm font-extrabold text-[#2C3E50] backdrop-blur-sm transition hover:border-[#2BB8B3] hover:text-[#2BB8B3]">Наши занятия</a>
             </div>
           </div>
         </div>
       </section>
+
+      <div class="section-divider-line mx-auto max-w-6xl"></div>
 
       <section id="about" class="py-20 lg:py-28 section-relative">
         <div class="bg-glow" style="width:460px;height:460px;background:radial-gradient(circle, rgba(249,212,72,0.28) 0%, rgba(249,212,72,0) 70%);top:-80px;right:-120px;"></div>
@@ -703,23 +716,25 @@
               <div class="why-photo-organic">
                 <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="Занятия в учебном пространстве" />
               </div>
-              <div class="p-5"><span class="text-xs font-extrabold uppercase tracking-widest text-[#2BB8B3]">01 / Внимание</span><h3 class="mt-2.5 text-xl font-extrabold" id="about-card1-title">Небольшие группы</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card1-text">До 5–6 детей в группе — педагог уделяет внимание каждому ребёнку.</p></div>
+              <div class="p-5"><span class="inline-block rounded-full bg-[#e6f8f6] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#2BB8B3]">01 / Внимание</span><h3 class="mt-3 text-xl font-extrabold" id="about-card1-title">Небольшие группы</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card1-text">До 5–6 детей в группе — педагог уделяет внимание каждому ребёнку.</p></div>
             </article>
             <article class="why-card overflow-hidden rounded-[26px] bg-white/80 backdrop-blur-sm border border-white p-2 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div class="why-photo-organic" style="border-radius: 28px 18px 28px 18px;">
                 <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=85" alt="Ребёнок занимается и учится" />
               </div>
-              <div class="p-5"><span class="text-xs font-extrabold uppercase tracking-widest text-[#2BB8B3]">02 / Подход</span><h3 class="mt-2.5 text-xl font-extrabold" id="about-card2-title">Учёба с интересом</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card2-text">Подбираем комфортный темп и современные методики обучения.</p></div>
+              <div class="p-5"><span class="inline-block rounded-full bg-[#e6f8f6] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#2BB8B3]">02 / Подход</span><h3 class="mt-3 text-xl font-extrabold" id="about-card2-title">Учёба с интересом</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card2-text">Подбираем комфортный темп и современные методики обучения.</p></div>
             </article>
             <article class="why-card overflow-hidden rounded-[26px] bg-white/80 backdrop-blur-sm border border-white p-2 shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
               <div class="why-photo-organic" style="border-radius: 18px 28px 28px 18px;">
                 <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=900&q=85" alt="Детство и новые открытия" />
               </div>
-              <div class="p-5"><span class="text-xs font-extrabold uppercase tracking-widest text-[#2BB8B3]">03 / Результат</span><h3 class="mt-2.5 text-xl font-extrabold" id="about-card3-title">Уверенность в себе</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card3-text">Помогаем осваивать новые знания без лишнего напряжения.</p></div>
+              <div class="p-5"><span class="inline-block rounded-full bg-[#e6f8f6] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#2BB8B3]">03 / Результат</span><h3 class="mt-3 text-xl font-extrabold" id="about-card3-title">Уверенность в себе</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]" id="about-card3-text">Помогаем осваивать новые знания без лишнего напряжения.</p></div>
             </article>
           </div>
         </div>
       </section>
+
+      <div class="section-divider-line mx-auto max-w-6xl"></div>
 
       <section id="programs" class="py-20 lg:py-28 section-relative">
         <div class="bg-glow" style="width:420px;height:420px;background:radial-gradient(circle, rgba(43,184,179,0.28) 0%, rgba(43,184,179,0) 70%);top:20%;left:-140px;"></div>
@@ -729,43 +744,50 @@
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=600&q=80" alt="Группа продлённого дня" /></div>
-              <span class="text-xs font-extrabold text-[#2BB8B3]">01</span><h3 class="mt-2 text-xl font-extrabold">Группа продлённого дня</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Помощь с домашними заданиями и полезное время после школы.</p>
+              <span class="inline-block rounded-full bg-[#e6f8f6] px-2.5 py-0.5 text-xs font-extrabold text-[#2BB8B3]">01</span><h3 class="mt-3 text-xl font-extrabold">Группа продлённого дня</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Помощь с домашними заданиями и полезное время после школы.</p>
             </article>
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1543165273-1a5d5c2f5f5d?auto=format&fit=crop&w=600&q=80" alt="Английский язык" /></div>
-              <span class="text-xs font-extrabold text-[#2BB8B3]">02</span><h3 class="mt-2 text-xl font-extrabold">Английский язык</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Знакомство с языком через практику и интересные задания.</p>
+              <span class="inline-block rounded-full bg-[#e6f8f6] px-2.5 py-0.5 text-xs font-extrabold text-[#2BB8B3]">02</span><h3 class="mt-3 text-xl font-extrabold">Английский язык</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Знакомство с языком через практику и интересные задания.</p>
             </article>
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=600&q=80" alt="Математика и чтение" /></div>
-              <span class="text-xs font-extrabold text-[#2BB8B3]">03</span><h3 class="mt-2 text-xl font-extrabold">Математика, письмо и чтение</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Развиваем базовые навыки и уверенность в школьных предметах.</p>
+              <span class="inline-block rounded-full bg-[#e6f8f6] px-2.5 py-0.5 text-xs font-extrabold text-[#2BB8B3]">03</span><h3 class="mt-3 text-xl font-extrabold">Математика, письмо и чтение</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Развиваем базовые навыки и уверенность в школьных предметах.</p>
             </article>
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80" alt="Логопед-дефектолог" /></div>
-              <span class="text-xs font-extrabold text-[#2BB8B3]">04</span><h3 class="mt-2 text-xl font-extrabold">Логопед-дефектолог</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Индивидуальные занятия с учётом особенностей ребёнка.</p>
+              <span class="inline-block rounded-full bg-[#e6f8f6] px-2.5 py-0.5 text-xs font-extrabold text-[#2BB8B3]">04</span><h3 class="mt-3 text-xl font-extrabold">Логопед-дефектолог</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Индивидуальные занятия с учётом особенностей ребёнка.</p>
             </article>
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=600&q=80" alt="Подготовка к ВПР" /></div>
-              <span class="text-xs font-extrabold text-[#2BB8B3]">05</span><h3 class="mt-2 text-xl font-extrabold">Подготовка к ВПР</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Повторяем материал и разбираем типовые учебные задачи.</p>
+              <span class="inline-block rounded-full bg-[#e6f8f6] px-2.5 py-0.5 text-xs font-extrabold text-[#2BB8B3]">05</span><h3 class="mt-3 text-xl font-extrabold">Подготовка к ВПР</h3><p class="mt-2 text-sm leading-6 text-[#6C7A89]">Повторяем материал и разбираем типовые учебные задачи.</p>
             </article>
-            <article class="flex flex-col justify-between rounded-[26px] bg-gradient-to-br from-[#2BB8B3] to-[#219f9b] p-7 text-white relative overflow-hidden shadow-lg shadow-teal-100">
+            <article class="flex flex-col justify-between rounded-[26px] bg-gradient-to-br from-[#2BB8B3] to-[#219f9b] p-7 text-white relative overflow-hidden shadow-lg shadow-teal-500/20">
               <svg class="absolute -right-4 -top-4 opacity-25 float-deco" width="84" height="84" viewBox="0 0 48 48" fill="none"><path d="M24 2l4.3 15.7L44 22l-15.7 4.3L24 42l-4.3-15.7L4 22l15.7-4.3L24 2Z" fill="#F9D448"/></svg>
-              <div><span class="text-xs font-extrabold tracking-wider text-white/80">ВАШ ПЕРВЫЙ ШАГ</span><h3 class="mt-4 text-2xl font-extrabold">Попробуйте бесплатно</h3><p class="mt-2 text-sm leading-6 text-white/90">Познакомимся, определим интересы и подберём занятие.</p></div>
-              <div class="mt-7 flex flex-wrap gap-3">
-                <a href="#signup" class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#2BB8B3] transition hover:scale-105">Записаться <span>→</span></a>
-                <a href="services.html" class="inline-flex items-center rounded-full border border-white/40 px-4 py-3 text-sm font-bold text-white transition hover:bg-white/10">Все цены</a>
-              </div>
+              <div><span class="inline-block rounded-full bg-white/15 px-3 py-1 text-[11px] font-extrabold tracking-wider text-white">ВАШ ПЕРВЫЙ ШАГ</span><h3 class="mt-4 text-2xl font-extrabold">Попробуйте бесплатно</h3><p class="mt-2 text-sm leading-6 text-white/90">Познакомимся, определим интересы и подберём занятие.</p></div><a href="#signup" class="mt-7 inline-flex w-fit items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#2BB8B3] shadow-sm transition hover:scale-105">Записаться <span>→</span></a>
             </article>
           </div>
         </div>
       </section>
 
+      <div class="section-divider-line mx-auto max-w-6xl"></div>
+
       <section id="signup" class="py-20 lg:py-24 section-relative">
         <div class="bg-glow" style="width:400px;height:400px;background:radial-gradient(circle, rgba(249,212,72,0.28) 0%, rgba(249,212,72,0) 70%);bottom:-80px;left:10%;"></div>
         <div class="bg-glow" style="width:340px;height:340px;background:radial-gradient(circle, rgba(43,184,179,0.30) 0%, rgba(43,184,179,0) 70%);top:-80px;right:5%;"></div>
         <div class="section-inner mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:px-10">
-          <div><p class="section-kicker text-[11px] font-extrabold uppercase text-[#2BB8B3]">Начните знакомство с НОВА</p><h2 class="display mt-4 text-5xl font-bold uppercase leading-[1.03] sm:text-6xl">Первое занятие — <span class="text-[#2BB8B3]">бесплатно</span></h2><p class="script script-soft mt-4 text-3xl text-[#6C7A89]">Будем рады знакомству!</p><p class="mt-5 max-w-md text-sm leading-7 text-[#6C7A89]">Оставьте контакты — мы перенаправим вас в наше сообщество ВКонтакте, где администратор сразу подберёт удобное время.</p></div>
+          <div><p class="section-kicker text-[11px] font-extrabold uppercase text-[#2BB8B3]">Начните знакомство с НОВА</p><h2 class="display mt-4 text-5xl font-bold uppercase leading-[1.03] sm:text-6xl">Первое занятие — <span class="text-[#2BB8B3]">бесплатно</span></h2><p class="script script-soft mt-4 text-3xl text-[#6C7A89]">Будем рады знакомству!</p><p class="mt-5 max-w-md text-sm leading-7 text-[#6C7A89]">Оставьте контакты — мы свяжемся с вами, ответим на вопросы и поможем выбрать подходящее направление.</p></div>
 
-          <div id="formContainer" class="rounded-[28px] border border-white bg-white/95 backdrop-blur p-6 shadow-[0_20px_60px_rgba(44,62,80,.07)] sm:p-9">
+          <div id="formContainer" class="rounded-[28px] border border-white bg-white/95 backdrop-blur p-6 shadow-[0_20px_60px_rgba(44,62,80,.08)] sm:p-9">
+            <div id="successState" class="hidden text-center py-8">
+              <div class="success-icon mx-auto grid h-20 w-20 place-items-center rounded-full bg-[#e6f8f6]">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2BB8B3" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3 class="mt-6 text-2xl font-extrabold text-[#2C3E50]">Спасибо!</h3>
+              <p class="mt-3 text-sm leading-6 text-[#6C7A89]">Мы свяжемся с вами<br class="sm:hidden"> в течение 15 минут.</p>
+              <button id="resetFormBtn" class="mt-7 rounded-full border-2 border-[#2BB8B3] bg-white px-7 py-3 text-sm font-extrabold text-[#2BB8B3] transition hover:bg-[#2BB8B3] hover:text-white">Отправить ещё одну заявку</button>
+            </div>
+
             <form id="trialForm" class="space-y-5" novalidate>
               <div class="grid gap-5 sm:grid-cols-2">
                 <div>
@@ -816,18 +838,21 @@
       fetch('content.json')
         .then(response => response.json())
         .then(data => {
-          if (data.hero) {
-            const setTxt = (id, text) => { const el = document.getElementById(id); if (el && text) el.innerText = text; };
+          if(data.hero) {
+            const setTxt = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
             setTxt('hero-title', data.hero.title);
             setTxt('hero-subtitle', data.hero.subtitle);
             setTxt('hero-description', data.hero.description);
             setTxt('hero-address', data.hero.address);
           }
-          if (data.about) {
-            const setTxt = (id, text) => { const el = document.getElementById(id); if (el && text) el.innerText = text; };
-            const setHtml = (id, html) => { const el = document.getElementById(id); if (el && html) el.innerHTML = html; };
+          if(data.about) {
+            const setTxt = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
+            const setHtml = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
+            
             setTxt('about-kicker', data.about.kicker);
+            setHtml('about-title', `Почему <span class="text-[#2BB8B3]">мы?</span>`);
             setHtml('about-quote', data.about.quote);
+            
             setTxt('about-card1-title', data.about.card1_title);
             setTxt('about-card1-text', data.about.card1_text);
             setTxt('about-card2-title', data.about.card2_title);
@@ -863,7 +888,7 @@
       return formatted;
     }
 
-    if (phoneInput) {
+    if(phoneInput) {
       phoneInput.addEventListener('input', function() {
         const oldVal = this.value;
         const newVal = formatPhone(this.value);
@@ -897,7 +922,7 @@
     const form = document.getElementById('trialForm');
     const submitBtn = document.getElementById('submitBtn');
 
-    if (form) {
+    if(form) {
       form.addEventListener('submit', function(e) {
         e.preventDefault();
         document.querySelectorAll('.form-input.error').forEach(el => el.classList.remove('error'));
@@ -934,7 +959,7 @@
     const mobileNavOverlay = document.getElementById('mobileNavOverlay');
     const mobileNavClose = document.getElementById('mobileNavClose');
 
-    if (menuBtn && mobileNavOverlay) {
+    if(menuBtn && mobileNavOverlay) {
       menuBtn.addEventListener('click', () => {
         mobileNavOverlay.classList.add('open');
         mobileNavOverlay.setAttribute('aria-hidden', 'false');
@@ -947,14 +972,14 @@
         menuBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
       }
-      if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
+      if(mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
       mobileNavOverlay.addEventListener('click', (e) => { if (e.target === mobileNavOverlay) closeMobileNav(); });
       mobileNavOverlay.querySelectorAll('[data-close]').forEach(a => { a.addEventListener('click', closeMobileNav); });
     }
 
     (function() {
       const items = document.querySelectorAll('.nav-island .nav-link-item');
-      const sections = ['top', 'about', 'programs', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
+      const sections = ['top', 'about', 'programs', 'signup', 'contacts'].map(id => document.getElementById(id)).filter(Boolean);
       if (!sections.length || !items.length) return;
       function setActive(id) {
         items.forEach(a => a.classList.toggle('active', a.dataset.section === id));
