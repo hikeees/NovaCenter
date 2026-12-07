@@ -17,7 +17,7 @@
     .product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(44,62,80,0.08); }
   </style>
 </head>
-<body class="pb-20">
+<body class="pb-20 flex flex-col min-h-screen">
   
   <header class="relative z-30 border-b border-gray-200/50 bg-white/50 backdrop-blur-md sticky top-0">
     <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
@@ -36,7 +36,8 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-5 py-16">
+  <!-- flex-grow растягивает main на все свободное пространство -->
+  <main class="max-w-7xl w-full mx-auto px-5 py-16 flex-grow">
     <div class="text-center mb-16">
       <p class="text-[11px] font-extrabold uppercase tracking-[.16em] text-[#2BB8B3] mb-3">Полезные материалы</p>
       <h1 class="display text-5xl md:text-6xl font-bold mb-6">Магазин <span class="text-[#2BB8B3]">методичек</span></h1>
@@ -48,7 +49,8 @@
     </div>
   </main>
 
-  <footer class="bg-[#2c3e50] py-12 text-white mt-20">
+  <!-- mt-auto прижимает подвал к самому низу экрана -->
+  <footer class="bg-[#2c3e50] py-12 text-white mt-auto">
     <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-3 gap-10">
       <div>
         <a href="index.html" class="display text-3xl font-bold text-[#2BB8B3]">НОВА</a>
