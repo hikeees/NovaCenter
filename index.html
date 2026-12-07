@@ -768,56 +768,9 @@
             <p class="script script-soft mt-1 text-3xl text-[#6C7A89]">Всё, что важно знать родителям перед первым визитом</p>
           </div>
 
-          <div class="space-y-4">
-            <details class="faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm" open>
-              <summary class="faq-summary flex items-center justify-between gap-4 text-left">
-                <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">Как проходит первое бесплатное занятие?</span>
-                <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-              </summary>
-              <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">На первой встрече педагог знакомится с ребёнком в спокойной, дружелюбной обстановке, в игровой форме определяет текущий уровень знаний и интересы. После занятия мы подробно рассказываем родителям о результатах и подбираем подходящую группу или индивидуальный график.</p>
-            </details>
-
-            <details class="faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm">
-              <summary class="faq-summary flex items-center justify-between gap-4 text-left">
-                <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">Сколько детей занимается в одной группе?</span>
-                <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-              </summary>
-              <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">Мы формируем мини-группы до 5–6 человек с учётом возраста и уровня подготовки. Такой формат позволяет педагогу уделить внимание каждому ученику, вовремя помочь и не перегружать ребёнка, как это часто бывает в больших школьных классах.</p>
-            </details>
-
-            <details class="faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm">
-              <summary class="faq-summary flex items-center justify-between gap-4 text-left">
-                <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">Нужна ли предварительная подготовка для английского или подготовки к школе?</span>
-                <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-              </summary>
-              <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">Нет, начинать можно с нуля. Для дошкольников мы выстраиваем обучение через игру, наглядные карточки и творчество, а для школьников подбираем программу так, чтобы мягко закрыть пробелы и вернуть интерес к учёбе.</p>
-            </details>
-
-            <details class="faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm">
-              <summary class="faq-summary flex items-center justify-between gap-4 text-left">
-                <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">Что делать, если ребёнок заболел и пропустил занятие?</span>
-                <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-              </summary>
-              <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">Достаточно предупредить администратора заранее до начала урока. Занятие не сгорит — мы подберём удобное время для отработки пропущенной темы или перенесём его по абонементу.</p>
-            </details>
-
-            <details class="faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm">
-              <summary class="faq-summary flex items-center justify-between gap-4 text-left">
-                <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">Что нужно взять с собой на первое занятие?</span>
-                <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-                </span>
-              </summary>
-              <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">Только сменную обувь для ребёнка и хорошее настроение. Все рабочие тетради, ручки, карточки и методические пособия уже ждут в кабинете.</p>
-            </details>
+          <!-- Сюда скрипт будет вставлять вопросы из content.json -->
+          <div id="faq-container" class="space-y-4">
+            <p class="text-center text-gray-400 py-6">Загрузка вопросов...</p>
           </div>
         </div>
       </section>
@@ -898,6 +851,28 @@
             setTxt('about-card2-text', data.about.card2_text);
             setTxt('about-card3-title', data.about.card3_title);
             setTxt('about-card3-text', data.about.card3_text);
+          }
+          // --- Загрузка FAQ ---
+          if(data.faq && data.faq.length > 0) {
+            const faqContainer = document.getElementById('faq-container');
+            faqContainer.innerHTML = ''; // Очищаем надпись "Загрузка"
+            
+            data.faq.forEach((item, index) => {
+              const details = document.createElement('details');
+              details.className = 'faq-item rounded-[24px] border border-white bg-white/80 backdrop-blur-sm p-6 shadow-sm';
+              if(index === 0) details.setAttribute('open', ''); // Первый открыт по умолчанию
+              
+              details.innerHTML = `
+                <summary class="faq-summary flex items-center justify-between gap-4 text-left">
+                  <span class="text-base sm:text-lg font-extrabold text-[#2C3E50]">${item.question}</span>
+                  <span class="faq-icon grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6f8f6] text-[#2BB8B3]">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </span>
+                </summary>
+                <p class="mt-4 pr-10 text-sm leading-7 text-[#6C7A89]">${item.answer}</p>
+              `;
+              faqContainer.appendChild(details);
+            });
           }
         })
         .catch(() => {});
