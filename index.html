@@ -404,14 +404,13 @@
         width: 100% !important;
       }
 
-      /* Центрируем рукописный текст под заголовком */
       #hero-description {
         text-align: center !important;
       }
 
-      /* Убираем наезжание текста в "Направления" */
+      /* Исправление наезжания текста в "Направления" */
       #programs .script-soft {
-        font-size: 1.8rem !important; 
+        font-size: 2.2rem !important; 
         line-height: 1.2 !important;
         transform: none !important;
         display: block !important;
@@ -697,8 +696,9 @@
           </a>
         </div>
 
-        <button id="menuBtn" class="mobile-menu-btn hidden h-11 w-11 place-items-center rounded-xl border border-slate-200 bg-white shadow-sm" aria-label="Открыть меню" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#2C3E50" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <!-- Убрали белый фон и рамку у кнопки-бургера -->
+        <button id="menuBtn" class="mobile-menu-btn hidden h-11 w-11 place-items-center text-[#2C3E50] hover:text-[#2BB8B3] transition" aria-label="Открыть меню" aria-expanded="false">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
     </header>
@@ -709,7 +709,6 @@
           <div class="hero-photo photo-blob relative min-h-[480px] bg-[#dff4f1] sm:min-h-[560px]">
             <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=88" alt="Ребёнок исследует окружающий мир" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#164f50]/25 via-transparent to-white/10"></div>
-            <!-- Плашка удалена -->
           </div>
           <div class="soft-shadow absolute -left-7 top-[17%] flex max-w-[235px] items-center gap-3 rounded-2xl border border-white bg-white/95 backdrop-blur px-4 py-4">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e6f8f6] text-[#2BB8B3]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7 2.3-5.7 2.2L12 19l-2.3-5.5L4 11.3 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
@@ -729,9 +728,7 @@
             <span class="h-1.5 w-1.5 rounded-full bg-[#F9D448]"></span>Детский центр развития · Саранск
           </span>
           
-          <!-- Обертка для центрирования на мобильных -->
           <div class="hero-text-wrapper relative">
-            <!-- Вернули стандартный шрифт Oswald для НОВА -->
             <h1 class="display display-title text-[8rem] leading-[.82] text-[#2BB8B3] sm:text-[11rem] text-center sm:text-left" id="hero-title">НОВА</h1>
             <span class="script script-hero text-4xl font-semibold text-[#2C3E50] sm:text-5xl" id="hero-subtitle">Вселенная талантов</span>
           </div>
@@ -739,8 +736,7 @@
           <div class="mt-16 max-w-lg mx-auto sm:mx-0">
             <p class="text-xl font-extrabold leading-snug text-[#2C3E50] sm:text-2xl text-center sm:text-left">Развиваем способности.<br><span class="text-[#2BB8B3]">Учимся с удовольствием.</span></p>
             
-            <!-- Сделали текст описания крупнее и рукописным -->
-            <p class="mt-6 max-w-md text-2xl sm:text-3xl leading-[1.2] text-[#526271] mx-auto sm:mx-0" style="font-family: 'Caveat', cursive; transform: rotate(-1deg);" id="hero-description">
+            <p class="mt-5 max-w-md text-[15px] leading-7 text-[#6C7A89] mx-auto sm:mx-0 text-center sm:text-left" id="hero-description">
               Помогаем детям учиться с интересом, раскрывать свои способности и уверенно осваивать новые знания. Создаём комфортную атмосферу, в которой обучение становится увлекательным процессом.
             </p>
             
@@ -787,8 +783,12 @@
 
       <section id="programs" class="seamless-section py-20 lg:py-28">
         <div class="mx-auto max-w-7xl px-5 lg:px-10">
-          <!-- Исправлено наезжание текста на мобильных -->
-          <div class="mb-12 text-center"><p class="section-kicker text-[11px] font-extrabold uppercase text-[#2BB8B3]">Выбирайте то, что интересно</p><h2 class="display mt-3 text-5xl font-bold uppercase sm:text-6xl">Наши <span class="text-[#2BB8B3]">направления</span></h2><p class="script script-soft mt-1 text-3xl text-[#6C7A89]">Знания, которые открывают возможности</p></div>
+          <div class="mb-12 text-center">
+            <p class="section-kicker text-[11px] font-extrabold uppercase text-[#2BB8B3]">Выбирайте то, что интересно</p>
+            <h2 class="display mt-3 text-5xl font-bold uppercase sm:text-6xl">Наши <span class="text-[#2BB8B3]">направления</span></h2>
+            <!-- Изменили текст под направлением на рукописный "Помогаем детям..." -->
+            <p class="script script-soft mt-1 text-4xl text-[#6C7A89]">Помогаем детям учиться с интересом</p>
+          </div>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
               <div class="prog-photo-wrap"><img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=600&q=80" alt="Группа продлённого дня" /></div>
