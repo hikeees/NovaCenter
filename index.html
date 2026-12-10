@@ -365,10 +365,31 @@
       .display-title{font-size:clamp(5.5rem,14vw,9rem)}
       .mobile-menu-btn { display: none !important; }
     }
+
+    /* --- ИСПРАВЛЕНИЕ ДЛЯ МОБИЛЬНЫХ ТЕЛЕФОНОВ --- */
     @media (max-width: 767px){
       .hero-photo{min-height:320px}
-      .display-title{font-size:clamp(4.5rem,22vw,7rem)}
-      .script-hero { font-size: 2rem !important; right: 0 !important; bottom: -2.2rem !important; }
+      
+      /* 1. Уменьшаем НОВА и опускаем подпись */
+      .display-title { font-size: 4.5rem !important; line-height: 1 !important; }
+      .script-hero { font-size: 1.8rem !important; bottom: -2.5rem !important; right: 0 !important; }
+      .mt-16 { margin-top: 3.5rem !important; } /* Уменьшаем отступ под заголовком */
+
+      /* 2. Убираем наезжание текста в "Направления" */
+      #programs .script-soft {
+        font-size: 1.5rem !important;
+        line-height: 1.2 !important;
+        transform: none !important; /* Убираем наклон */
+        display: block !important;
+        margin-top: 0.5rem !important;
+      }
+
+      /* 3. Выравнивание текста в Hero */
+      #hero-description {
+        text-align: justify; /* Выравнивание по ширине */
+        text-justify: inter-word;
+      }
+
       .mobile-menu-btn { display: flex !important; }
     }
 
@@ -768,7 +789,6 @@
             <p class="script script-soft mt-1 text-3xl text-[#6C7A89]">Всё, что важно знать родителям перед первым визитом</p>
           </div>
 
-          <!-- Сюда скрипт будет вставлять вопросы из content.json -->
           <div id="faq-container" class="space-y-4">
             <p class="text-center text-gray-400 py-6">Загрузка вопросов...</p>
           </div>
