@@ -32,6 +32,14 @@
       background-attachment: fixed;
     }
     .display{font-family:Oswald, sans-serif;letter-spacing:-.045em}
+    
+    /* Новый рукописный шрифт для НОВА */
+    .hero-title-new {
+      font-family: 'Caveat', cursive;
+      font-weight: 700; /* Жирный */
+      letter-spacing: 0;
+    }
+
     .script {
       font-family: Caveat, cursive;
       display: inline-block;
@@ -357,10 +365,10 @@
       .mobile-nav { display: none !important; }
       .main-wrapper { padding-left: 100px; }
       .hero-photo{min-height:480px}
-      .display-title{font-size:clamp(5.5rem,14vw,9rem)}
       .mobile-menu-btn { display: none !important; }
       
-      /* Десктопная версия рукописной подписи (наезжает сбоку) */
+      .hero-title-new { font-size: clamp(7rem, 16vw, 12rem) !important; }
+      
       .script-hero {
         transform: rotate(-5deg) !important;
         transform-origin: right center;
@@ -371,34 +379,31 @@
       .script-hero:hover { transform: rotate(-4deg) !important; }
     }
 
-    /* --- МОБИЛЬНАЯ ВЕРСИЯ (до 767px) --- */
+    /* --- МОБИЛЬНАЯ ВЕРСИЯ --- */
     @media (max-width: 767px){
       .hero-photo{min-height:320px}
       .mobile-menu-btn { display: flex !important; }
       
-      /* 1. Центрируем заголовок НОВА */
-      .display-title { 
-        font-size: 4.8rem !important; 
+      .hero-title-new { 
+        font-size: 6rem !important; 
         line-height: 1 !important; 
         text-align: center !important; 
         display: block !important;
         width: 100% !important;
       }
 
-      /* 2. Центрируем и увеличиваем рукописный текст (Вселенная талантов) */
       .script-hero {
         position: relative !important;
         bottom: auto !important;
         right: auto !important;
         display: block !important;
         text-align: center !important;
-        font-size: 2.6rem !important; /* Клиент просил больше шрифта */
+        font-size: 2.6rem !important; 
         margin-top: 0.5rem !important;
         transform: rotate(-3deg) !important;
         transform-origin: center center !important;
       }
 
-      /* Выравниваем контейнер по центру */
       .hero-text-wrapper {
         text-align: center !important;
         display: flex !important;
@@ -407,14 +412,12 @@
         width: 100% !important;
       }
 
-      /* Центрируем текст под заголовком (описание) */
       #hero-description {
         text-align: center !important;
       }
 
-      /* 3. Убираем наезжание текста в блоке "Направления" */
       #programs .script-soft {
-        font-size: 2.2rem !important; /* Тоже увеличили по просьбе */
+        font-size: 2.2rem !important; 
         line-height: 1.2 !important;
         transform: none !important;
         display: block !important;
@@ -573,7 +576,7 @@
 
     @media (max-width: 480px) {
       .hero-photo { min-height: 280px !important; }
-      .display-title { font-size: clamp(4.5rem, 22vw, 6rem) !important; }
+      .hero-title-new { font-size: clamp(5rem, 24vw, 7rem) !important; }
       .script-hero { font-size: 2.2rem !important; }
       .mobile-pill { width: calc(100% - 24px); justify-content: space-between; padding: 6px; }
       .mobile-pill a { width: 44px; height: 44px; }
@@ -711,7 +714,7 @@
           <div class="hero-photo photo-blob relative min-h-[480px] bg-[#dff4f1] sm:min-h-[560px]">
             <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=88" alt="Ребёнок исследует окружающий мир" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#164f50]/25 via-transparent to-white/10"></div>
-            <div class="absolute bottom-8 left-8 rounded-full border border-white/75 bg-white/85 px-4 py-2 text-xs font-extrabold tracking-wide text-[#2C3E50] shadow-sm backdrop-blur">МЕСТО ДЛЯ БОЛЬШИХ ОТКРЫТИЙ</div>
+            <!-- Плашка "Место для больших открытий" удалена по просьбе клиента -->
           </div>
           <div class="soft-shadow absolute -left-7 top-[17%] flex max-w-[235px] items-center gap-3 rounded-2xl border border-white bg-white/95 backdrop-blur px-4 py-4">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e6f8f6] text-[#2BB8B3]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7 2.3-5.7 2.2L12 19l-2.3-5.5L4 11.3 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
@@ -733,7 +736,8 @@
           
           <!-- Обертка для центрирования на мобильных -->
           <div class="hero-text-wrapper relative">
-            <h1 class="display display-title text-[9rem] font-bold leading-[.82] text-[#2BB8B3] sm:text-[11rem] text-center sm:text-left" id="hero-title">НОВА</h1>
+            <!-- Применен новый рукописный жирный шрифт -->
+            <h1 class="hero-title-new text-[8rem] leading-[.82] text-[#2BB8B3] sm:text-[11rem] text-center sm:text-left" id="hero-title">НОВА</h1>
             <span class="script script-hero text-4xl font-semibold text-[#2C3E50] sm:text-5xl" id="hero-subtitle">Вселенная талантов</span>
           </div>
           
