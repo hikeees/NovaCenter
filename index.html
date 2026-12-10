@@ -33,13 +33,6 @@
     }
     .display{font-family:Oswald, sans-serif;letter-spacing:-.045em}
     
-    /* Новый рукописный шрифт для НОВА */
-    .hero-title-new {
-      font-family: 'Caveat', cursive;
-      font-weight: 700; /* Жирный */
-      letter-spacing: 0;
-    }
-
     .script {
       font-family: Caveat, cursive;
       display: inline-block;
@@ -365,9 +358,8 @@
       .mobile-nav { display: none !important; }
       .main-wrapper { padding-left: 100px; }
       .hero-photo{min-height:480px}
+      .display-title{font-size:clamp(5.5rem,14vw,9rem)}
       .mobile-menu-btn { display: none !important; }
-      
-      .hero-title-new { font-size: clamp(7rem, 16vw, 12rem) !important; }
       
       .script-hero {
         transform: rotate(-5deg) !important;
@@ -384,8 +376,8 @@
       .hero-photo{min-height:320px}
       .mobile-menu-btn { display: flex !important; }
       
-      .hero-title-new { 
-        font-size: 6rem !important; 
+      .display-title { 
+        font-size: 4.8rem !important; 
         line-height: 1 !important; 
         text-align: center !important; 
         display: block !important;
@@ -412,16 +404,19 @@
         width: 100% !important;
       }
 
+      /* Центрируем рукописный текст под заголовком */
       #hero-description {
         text-align: center !important;
       }
 
+      /* Убираем наезжание текста в "Направления" */
       #programs .script-soft {
-        font-size: 2.2rem !important; 
+        font-size: 1.8rem !important; 
         line-height: 1.2 !important;
         transform: none !important;
         display: block !important;
         margin-top: 0.5rem !important;
+        padding: 0 1rem !important;
       }
     }
 
@@ -576,7 +571,7 @@
 
     @media (max-width: 480px) {
       .hero-photo { min-height: 280px !important; }
-      .hero-title-new { font-size: clamp(5rem, 24vw, 7rem) !important; }
+      .display-title { font-size: clamp(4.5rem, 22vw, 6rem) !important; }
       .script-hero { font-size: 2.2rem !important; }
       .mobile-pill { width: calc(100% - 24px); justify-content: space-between; padding: 6px; }
       .mobile-pill a { width: 44px; height: 44px; }
@@ -714,7 +709,7 @@
           <div class="hero-photo photo-blob relative min-h-[480px] bg-[#dff4f1] sm:min-h-[560px]">
             <img class="absolute inset-0 h-full w-full object-cover" src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1200&q=88" alt="Ребёнок исследует окружающий мир" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#164f50]/25 via-transparent to-white/10"></div>
-            <!-- Плашка "Место для больших открытий" удалена по просьбе клиента -->
+            <!-- Плашка удалена -->
           </div>
           <div class="soft-shadow absolute -left-7 top-[17%] flex max-w-[235px] items-center gap-3 rounded-2xl border border-white bg-white/95 backdrop-blur px-4 py-4">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#e6f8f6] text-[#2BB8B3]"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3.5 14.3 9l5.7 2.3-5.7 2.2L12 19l-2.3-5.5L4 11.3 9.7 9 12 3.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
@@ -736,14 +731,19 @@
           
           <!-- Обертка для центрирования на мобильных -->
           <div class="hero-text-wrapper relative">
-            <!-- Применен новый рукописный жирный шрифт -->
-            <h1 class="hero-title-new text-[8rem] leading-[.82] text-[#2BB8B3] sm:text-[11rem] text-center sm:text-left" id="hero-title">НОВА</h1>
+            <!-- Вернули стандартный шрифт Oswald для НОВА -->
+            <h1 class="display display-title text-[8rem] leading-[.82] text-[#2BB8B3] sm:text-[11rem] text-center sm:text-left" id="hero-title">НОВА</h1>
             <span class="script script-hero text-4xl font-semibold text-[#2C3E50] sm:text-5xl" id="hero-subtitle">Вселенная талантов</span>
           </div>
           
           <div class="mt-16 max-w-lg mx-auto sm:mx-0">
             <p class="text-xl font-extrabold leading-snug text-[#2C3E50] sm:text-2xl text-center sm:text-left">Развиваем способности.<br><span class="text-[#2BB8B3]">Учимся с удовольствием.</span></p>
-            <p class="mt-5 max-w-md text-[15px] leading-7 text-[#6C7A89] mx-auto sm:mx-0" id="hero-description">Помогаем детям учиться с интересом, раскрывать свои способности и уверенно осваивать новые знания. Создаём комфортную атмосферу, в которой обучение становится увлекательным процессом.</p>
+            
+            <!-- Сделали текст описания крупнее и рукописным -->
+            <p class="mt-6 max-w-md text-2xl sm:text-3xl leading-[1.2] text-[#526271] mx-auto sm:mx-0" style="font-family: 'Caveat', cursive; transform: rotate(-1deg);" id="hero-description">
+              Помогаем детям учиться с интересом, раскрывать свои способности и уверенно осваивать новые знания. Создаём комфортную атмосферу, в которой обучение становится увлекательным процессом.
+            </p>
+            
             <div class="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/80 bg-white/75 px-4 py-2.5 text-sm font-bold text-[#526271] shadow-sm backdrop-blur-sm mx-auto sm:mx-0">
               <span class="grid h-9 w-9 place-items-center rounded-full bg-[#e7f7f5] text-[#2BB8B3]"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.8"/></svg></span>
               <span id="hero-address">Саранск, Кочкуровская, 9</span>
@@ -787,6 +787,7 @@
 
       <section id="programs" class="seamless-section py-20 lg:py-28">
         <div class="mx-auto max-w-7xl px-5 lg:px-10">
+          <!-- Исправлено наезжание текста на мобильных -->
           <div class="mb-12 text-center"><p class="section-kicker text-[11px] font-extrabold uppercase text-[#2BB8B3]">Выбирайте то, что интересно</p><h2 class="display mt-3 text-5xl font-bold uppercase sm:text-6xl">Наши <span class="text-[#2BB8B3]">направления</span></h2><p class="script script-soft mt-1 text-3xl text-[#6C7A89]">Знания, которые открывают возможности</p></div>
           <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article class="program-card rounded-[26px] border border-white bg-white/85 backdrop-blur-sm p-6 shadow-sm">
